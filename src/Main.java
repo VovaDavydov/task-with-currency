@@ -3,10 +3,10 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        double euroRate = 0.93;
-        double poundRate = 0.80;
-        double yenRate = 150.0;
-        double rubleRate = 93.0;
+        double euro = 0.93;
+        double pound = 0.80;
+        double yen = 150.0;
+        double ruble = 93.0;
 
         System.out.println("=== ПРОСТОЙ КОНВЕРТЕР ВАЛЮТ ===");
         System.out.println("1 - Доллары (USD)");
@@ -30,47 +30,47 @@ public class Main {
                 dollars = amount;
                 break;
             case 2:
-                dollars = amount / euroRate;
+                dollars = amount/euro;
                 break;
-            case 3: dollars = amount / poundRate;
+            case 3: dollars = amount/pound;
                 break;
-            case 4: dollars = amount / yenRate;
+            case 4: dollars = amount/yen;
                 break;
-            case 5: dollars = amount / rubleRate;
+            case 5: dollars = amount/ruble;
                 break;
             default:
                 System.out.println("Неверный выбор валюты!");
                 return;
         }
         double result;
-        String currencyName = "";
+        String Name = "";
 
         switch (toChoice) {
             case 1:
                 result = dollars;
-                currencyName = "USD";
+                Name = "USD";
                 break;
             case 2:
-                result = dollars * euroRate;
-                currencyName = "EUR";
+                result = dollars * euro;
+                Name = "EUR";
                 break;
             case 3:
-                result = dollars * poundRate;
-                currencyName = "GBP";
+                result = dollars * pound;
+                Name = "GBP";
                 break;
             case 4:
-                result = dollars * yenRate;
-                currencyName = "JPY";
+                result = dollars * yen;
+                Name = "JPY";
                 break;
             case 5:
-                result = dollars * rubleRate;
-                currencyName = "RUB";
+                result = dollars * ruble;
+                Name = "RUB";
                 break;
             default:
                 System.out.println("Неверный выбор валюты!");
                 return;
         }
-        System.out.printf("Результат: %.2f %s%n", result, currencyName);
+        System.out.printf("Результат: %.2f %s%n", result, Name);
         scanner.close();
     }
 }
