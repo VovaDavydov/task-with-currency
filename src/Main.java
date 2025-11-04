@@ -1,76 +1,91 @@
-import java.util.Scanner;
+import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+        String[] allWords = {
+                "игра", "программа", "здание", "объект", "класс",
+                "переменная", "массив", "сервер", "метод", "компилятор"
+        };
 
-        double euro = 0.93;
-        double pound = 0.80;
-        double yen = 150.0;
-        double ruble = 93.0;
+        System.out.println("**ТРЕНАЖЕР СКОРОСТИ ПЕЧАТИ**");
+        System.out.println("Ваша задача: напечатать 5 слов как можно быстрее");
+        System.out.println("Лимит времени: 60 секунд");
+        System.out.println("Нажмите Enter чтобы начать...");
+        scanner.nextLine();
 
-        System.out.println("=== ПРОСТОЙ КОНВЕРТЕР ВАЛЮТ ===");
-        System.out.println("1 - Доллары (USD)");
-        System.out.println("2 - Евро (EUR)");
-        System.out.println("3 - Фунты (GBP)");
-        System.out.println("4 - Йены (JPY)");
-        System.out.println("5 - Рубли (RUB)");
+        List<String> selectedWords = new ArrayList<>();
+        List<Integer> usedIndexes = new ArrayList<>();
 
-        System.out.print("Выберите исходную валюту (1-5): ");
-        int fromChoice = scanner.nextInt();
-
-        System.out.print("Выберите валюту для конвертации (1-5): ");
-        int toChoice = scanner.nextInt();
-
-        System.out.print("Введите сумму: ");
-        double amount = scanner.nextDouble();
-
-        double dollars;
-        switch (fromChoice) {
-            case 1:
-                dollars = amount;
-                break;
-            case 2:
-                dollars = amount/euro;
-                break;
-            case 3: dollars = amount/pound;
-                break;
-            case 4: dollars = amount/yen;
-                break;
-            case 5: dollars = amount/ruble;
-                break;
-            default:
-                System.out.println("Неверный выбор валюты!");
-                return;
+        while(selectedWords.size() < 5) {
+            int index = random.nextInt(allWords.length);
+            if(!usedIndexes.contains(index)) {
+                selectedWords.add(allWords[index]);
+                usedIndexes.add(index);
+            }
         }
-        double result;
-        String Name = "";
 
-        switch (toChoice) {
-            case 1:
-                result = dollars;
-                Name = "USD";
-                break;
-            case 2:
-                result = dollars * euro;
-                Name = "EUR";
-                break;
-            case 3:
-                result = dollars * pound;
-                Name = "GBP";
-                break;
-            case 4:
-                result = dollars * yen;
-                Name = "JPY";
-                break;
-            case 5:
-                result = dollars * ruble;
-                Name = "RUB";
-                break;
-            default:
-                System.out.println("Неверный выбор валюты!");
-                return;
+        System.out.println("\n**ПОЕХАЛИ!**\n");
+
+        int count = 0;
+        double startTime = System.currentTimeMillis();
+
+        for(int i = 0; i < 5; i++) {
+            String words = selectedWords.get(i);
+            System.out.print("Слово " + (i+1) + "/5: " + words + " – ");
+            String userInput = scanner.nextLine();
+
+            if(userInput.equals(words)) {
+                System.out.println("Верно!");
+                count++;
+            } else {
+                System.out.println("Ошибка! Правильно: " + words);
+            }
         }
-        System.out.printf("Результат: %.2f %s%n", result, Name);
+
+        double endTime = System.currentTimeMillis();
+        double totalTime = (endTime - startTime) / 1000.0;
+
+        System.out.println("\n---\n===РЕЗУЛЬТАТЫ===");
+        System.out.printf("Время: %.3f секунд\n", totalTime);
+        System.out.println("Правильных слов: " + count + "/5");
+
+        double percent = (count * 100.0) / 5;
+        System.out.printf("Точность: %.0f%%\n", percent);
+
+        int totalChars = 0;
+        for(String word : selectedWords) {
+            totalChars += word.length();
+        }
+        double speed = (totalChars / totalTime) * 60;
+        System.out.printf("Скорость: %.0f зн./мин\n", speed);
+
+        System.out.println("\n===ОЦЕНКА===");
+        if(percent == 100) {
+            System.out.println("* Отлично! Идеальный результат!");
+        } else if(percent >= 80) {
+            System.out.println("* Хорошо!");
+        } else if(percent >= 60) {
+            System.out.println("* Нормально!");
+        } else {
+            System.out.println("* Плохо!");
+        }
+
+        System.out.println("\n**РЕКОМЕНДАЦИИ**");
+        if(percent == 100) {
+            System.out.println("Легенда");
+        }
+        if(percent < 100) {
+            System.out.println("- Сконцентрируйтесь на точности, а не на скорости");
+        }
+        if(totalTime > 45) {
+            System.out.println("- Увеличивайте постепенно скорость печати");
+        }
+        if(count < 3) {
+            System.out.println("- Повторите основы слепой печати");
+        }
+
+        System.out.println("\nСпасибо за тренировку! Возвращайтесь для улучшения результатов!");
         scanner.close();
     }
 }
